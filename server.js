@@ -17,7 +17,7 @@ app.get("/", (req, res) => {
 
 app.post("/api/send-test", async (req, res) => {
   const telefone = String(req.body.to || "").replace(/\D/g, "");
-
+console.log("DADOS RECEBIDOS:", req.body);
   if (!telefone) {
     return res.status(400).json({
       error: "Informe o número do destinatário."
